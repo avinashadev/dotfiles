@@ -1,0 +1,41 @@
+###############################################################################
+# ~/.privaterc example — install.sh copies it to ~/.privaterc (chmod 600).
+# Placeholder exports are commented out: uncomment and fill in what you use.
+# Never commit the real file.
+###############################################################################
+
+# ---------- github ----------
+# export GITHUB_USER="your-github-username"
+# export GITHUB_ACCESS_TOKEN="ghp_xxxxxxxxxxxxxxxxxxxx"
+
+# ---------- aws ----------
+# export AWS_REGION="us-east-1"
+# export AWS_PROFILE="dev"
+
+# ---------- encryption key file (encrypt/decrypt helpers) ----------
+export ENCRYPT_KEY_FILE="$HOME/Documents/sshkeys/enc.key"
+
+# ---------- extra token exports (if present) ----------
+[[ -f "$HOME/Desktop/export_tok.sh" ]] && source "$HOME/Desktop/export_tok.sh"
+
+# ---------- claude code defaults ----------
+export ANTHROPIC_SMALL_FAST_MODEL="global.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+# ---------- ai gateway profiles ----------
+load_proxy_setting() {
+  export ANTHROPIC_BASE_URL="https://your-gateway.example.com/"
+  export ANTHROPIC_AUTH_TOKEN="sk-xxxx"
+  export OPENAI_BASE_URL="https://your-gateway.example.com/v1"
+  export OPENAI_API_KEY="sk-xxxx"
+}
+
+load_default_setting() {
+  unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN
+  export ANTHROPIC_API_KEY="sk-ant-xxxx"
+}
+
+# ---------- aliases that depend on the above ----------
+alias ccl='load_proxy_setting && claude'
+
+# ---------- personal preferences ----------
+# export DOTFILES_VI_MODE=1     # vi keybindings instead of emacs

@@ -1,0 +1,48 @@
+# Brewfile.macos — macOS-only packages, apps and App Store installs.
+# Alacritty is missing on purpose: Homebrew disabled its cask, so install.sh
+# installs the upstream release instead.
+
+tap "jundot/omlx", "https://github.com/jundot/omlx"
+
+brew "mas"
+brew "telnet"
+brew "jundot/omlx/omlx", args: ["with-custom-kernel"], trusted: true
+
+########## AI / coding ##########
+cask "antigravity"
+cask "antigravity-cli"
+cask "claude"
+cask "codex-app"                  # discontinued upstream; Homebrew suggests "chatgpt"
+cask "droid"
+cask "factory"
+cask "herdr-app"
+cask "kirocrew"
+cask "rex-app"
+cask "t3-code"
+cask "wispr-flow"
+cask "zed"
+cask "zed-delta"
+
+########## Development ##########
+cask "android-commandlinetools"
+cask "android-platform-tools"
+cask "devtoys"
+
+########## Browsers ##########
+cask "firefox"
+cask "google-chrome"
+cask "vivaldi"
+
+########## Everything else ##########
+cask "blender"
+cask "cleanshot"
+cask "localsend"
+cask "macpass"
+cask "raycast"
+cask "speedcrunch"
+cask "vlc"
+cask "windows-app"
+
+########## App Store (sign in to the App Store first) ##########
+mas "Numbers", id: 361304891
+mas "Xcode", id: 497799835

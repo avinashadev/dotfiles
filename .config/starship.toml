@@ -1,0 +1,106 @@
+# starship.toml — p10k "lean" prompt on Tokyo Night.
+#
+# Mirrors the reference dotfiles' .p10k.zsh:
+#   line 1: directory (blue) + git branch/status (grey)
+#   line 2: ❯ magenta, red when the last command failed
+#   no backgrounds, no segment icons, blank line before each prompt
+
+format = """
+$directory$git_branch$git_status\
+$line_break\
+$character"""
+
+right_format = "$cmd_duration$python"
+
+add_newline = true
+command_timeout = 2000
+palette = "tokyonight"
+
+[palettes.tokyonight]
+bg     = "#1a1b26"
+fg     = "#c0caf5"
+gray   = "#565f89"
+muted  = "#737aa2"
+red    = "#f7768e"
+green  = "#9ece6a"
+yellow = "#e0af68"
+blue   = "#7aa2f7"
+purple = "#bb9af7"
+cyan   = "#7dcfff"
+orange = "#ff9e64"
+
+[character]
+success_symbol = "[❯](fg:purple)"
+error_symbol   = "[❯](fg:red)"
+vimcmd_symbol  = "[❮](fg:purple)"
+
+# ── line 1: where am I, what's the repo doing ────────────────────────────
+[directory]
+style = "fg:blue"
+format = "[$path]($style) "
+truncation_length = 0        # lean shows the whole path, like p10k
+truncate_to_repo = false
+home_symbol = "~"
+use_os_path_sep = true
+
+[directory.substitutions]
+# no folder icons in the lean look
+"Documents" = "Documents"
+"Downloads" = "Downloads"
+"Music" = "Music"
+"Pictures" = "Pictures"
+
+[git_branch]
+symbol = ""                  # no branch icon
+style = "fg:muted"
+format = "[$branch]($style)"
+
+[git_status]
+style = "fg:muted"   # p10k paints vcs as one grey segment: main*
+format = "[$all_status$ahead_behind]($style)"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+# ── right side: only what p10k keeps on by default ───────────────────────
+[cmd_duration]
+min_time = 2000
+style = "fg:gray"
+format = "[$duration]($style) "
+
+[python]
+style = "fg:gray"
+format = "[$virtualenv]($style) "
+
+# ── optional context modules, not in the lean format ─────────────────────
+# Re-enable by appending to right_format, e.g.
+#   right_format = "$cmd_duration$python$kubernetes$docker_context$aws"
+
+[kubernetes]
+symbol = "☸ "
+style = "fg:blue"
+format = "[$symbol$context( \\($namespace\\) )]($style) "
+
+[docker_context]
+symbol = "🐳 "
+style = "fg:blue"
+format = "[$symbol$context]($style) "
+
+[aws]
+symbol = "☁️  "
+style = "fg:orange"
+format = "[$symbol($profile)( \\($region\\) )]($style) "
+
+[container]
+symbol = "⬢ "
+style = "fg:orange"
+format = "[$symbol$name]($style) "
+
+[package]
+disabled = true
