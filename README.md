@@ -1,37 +1,58 @@
 # Dotfiles
 
-My configuration files for bash, vim, tmux and so forth.
+My shell, terminal and editor setup for macOS and Linux, plus one script that
+installs everything.
 
-For a full walkthrough of these config files + more, check out [my Skool community.](https://mischavandenburg.com/skool)
-
-https://mischavandenburg.com/skool
-
-# Setup Notes
-
-The intention is to be able to run  a setup script after cloning the repo on a Mac or Ubuntu (WSL) system and be up and running very quickly.
-
-## Ubuntu
+## Install
 
 ```bash
-DOTFILES_DIR=$HOME/Repos/github.com/mischavandenburg
-mkdir -p $DOTFILES_DIR
-cd $DOTFILES_DIR
-git clone https://github.com/mischavandenburg/dotfiles.git
-cd dotfiles
+git clone https://github.com/avinashadev/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
 ```
 
-## Windows and WSL setup
+| Command                     | What it does                                       |
+| --------------------------- | -------------------------------------------------- |
+| `./install.sh`              | Link configs, install every package and app        |
+| `./install.sh --no-apps`    | Same, without GUI apps                             |
+| `./install.sh --links-only` | Only link configs, zinit and `~/.privaterc`        |
+| `./install.sh --dry-run`    | Show what would happen, change nothing             |
 
-* Install WSL in powershell 
+It is safe to re-run. Any real file in the way is moved to
+`~/.dotfiles-backup/<timestamp>/`. If one package fails, the rest still install
+and the failures are listed at the end.
 
-```
-The above command only works if WSL is not installed at all, if you run wsl --install and see the WSL help text, please try running wsl --list --online to see a list of available distros and run wsl --install -d <DistroName> to install a distro. To uninstall WSL, see Uninstall legacy version of WSL or unregister or uninstall a Linux distribution.
-```
+**macOS:** sign in to the App Store first, or Xcode and Numbers will fail.
 
-* Use [chocolatey](https://chocolatey.org/install) to install Windows Terminal Preview using `choco install microsoft-windows-terminal --pre`
-* Get gruvbox-material color scheme for Windows Terminal. 
-* Open the settings.json in windows preview by opening a new tab and click on Settings while holding shift
-* Paste in the colorschemes and asssign it to the Ubuntu profile in Windows Terminal
+**Linux:** works on apt, dnf and pacman systems. Homebrew provides the CLI tools,
+so versions match the Mac. Desktop apps come from Flatpak where a Linux version
+exists (KeePassXC replaces MacPass), and are skipped on WSL and servers.
 
-There is an issue with npm on wsl ubuntu 22. Use this to install npm: https://stackoverflow.com/questions/73673804/npm-show-npm-elf-not-found-error-in-wsl
+Ubuntu 24.04 packages Alacritty 0.13, which ignores the `[terminal.shell]` block, so
+it opens plain zsh instead of tmux. Version 0.15 or newer works fully.
 
+## What's here
+
+| Path                             | Purpose                                     |
+| -------------------------------- | ------------------------------------------- |
+| `.zshrc`, `.zprofile`            | zsh: zinit plugins, aliases, functions      |
+| `.tmux.conf`, `.inputrc`         | tmux and readline                           |
+| `.config/`                       | alacritty, btop, git, herdr, nvim (LazyVim), rex, starship, zed |
+| `Brewfile`                       | CLI tools and fonts, both platforms         |
+| `Brewfile.macos`                 | macOS-only packages, apps, App Store        |
+| `privaterc.example`              | Template for `~/.privaterc`                 |
+
+Configs are symlinked, so editing them in `$HOME` edits this repo. To track a new
+one, add it at the same path as in `$HOME` and list it in `LINKS` in `install.sh`.
+
+Not used by `install.sh`, kept from the original fork: `.bashrc`,
+`.bash_profile`, `fonts/`, `k9s/`, `newsboat/`, `scripts/`, `skhdrc`, `sway/`,
+`vim/`, `wezterm.lua`, `windows/`.
+
+## Secrets
+
+This repo is public. Tokens go in `~/.privaterc`, which `.zshrc` loads and git
+never sees.
+
+## Credits
+
+Forked from [mischavandenburg/dotfiles](https://github.com/mischavandenburg/dotfiles).

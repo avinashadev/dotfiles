@@ -1,0 +1,103 @@
+# alacritty.toml — Tokyo Night, matching starship.toml / tmux
+# docs: https://alacritty.org/config-alacritty.html
+
+[general]
+# load the terminal title from the running program
+import = []
+
+[window]
+padding = { x = 10, y = 10 }
+dynamic_padding = true
+dimensions = { columns = 120, lines = 38 }
+# decorations = "None"     # uncomment for borderless
+opacity = 0.96
+# Option key sends Alt/Esc for zsh vi-mode and nvim
+option_as_alt = "Both"
+
+# Font block follows the reference dotfiles (elliottminns/dotfiles):
+# JetBrainsMono Nerd Font at 18pt, zero offsets.
+# If nerd-font icons ever misalign TUIs (btop, tmux status), switch the four
+# families below to "JetBrainsMono Nerd Font Mono" — single-width glyphs.
+[font]
+size = 18
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
+[font.offset]
+x = 0
+y = 0
+
+[font.glyph_offset]
+x = 0
+y = 0
+
+[colors.primary]
+background = "#1a1b26"
+foreground = "#c0caf5"
+dim_foreground = "#565f89"
+
+[colors.cursor]
+text = "#1a1b26"
+cursor = "#c0caf5"
+
+[colors.vi_mode_cursor]
+text = "#1a1b26"
+cursor = "#bb9af7"
+
+[colors.selection]
+text = "#c0caf5"
+background = "#283457"
+
+[colors.normal]
+black = "#15161e"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#bb9af7"
+cyan = "#7dcfff"
+white = "#a9b1d6"
+
+[colors.bright]
+black = "#414868"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#bb9af7"
+cyan = "#7dcfff"
+white = "#c0caf5"
+
+[terminal.shell]
+# Start every window inside tmux (re-attach to "main" if it already exists).
+# Remove this block entirely to open a plain zsh instead.
+# Goes through sh because tmux lives in a different place on each platform and
+# GUI apps don't inherit Homebrew's PATH.
+program = "/bin/sh"
+args = ["-c", "PATH=$PATH:/opt/homebrew/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin; exec tmux new-session -A -s main"]
+
+[scrolling]
+history = 25000
+
+[selection]
+save_to_clipboard = true
+
+[keyboard]
+bindings = [
+  # cmd+enter toggles fullscreen is built in; these mirror tmux-ish conveniences
+  { key = "N", mods = "Command", action = "CreateNewWindow" },
+]
